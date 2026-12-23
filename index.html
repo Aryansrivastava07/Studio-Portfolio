@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ecece9" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/prime.webp" />
+    <link rel="preload" as="image" href="/work/photo9.jpg" />
+    <style>
+      body { margin: 0; background: #efefed }
+      .loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 5; background: #efefed }
+      .loading span { font: 700 23px/1.5 Arial, sans-serif; letter-spacing: -1px; animation: appear .16s .12s both }
+      .loading span::after { content: ''; display: block; height: 2px; background: #fb4122; transform-origin: left; animation: load .9s ease-in-out infinite alternate }
+      @keyframes appear { from { opacity: 0 } }
+      @keyframes load { from { transform: scaleX(.1) } to { transform: scaleX(1) } }
+    </style>
+    <title>Aryan Studio — Wedding Photography &amp; Films in Pukhrayan</title>
+    <meta name="description" content="Wedding photography, cinematic films, pre-wedding shoots and portraits by Aryan Studio in Pukhrayan, Kanpur Dehat. View the portfolio and ask about your date." />
+    <meta property="og:title" content="Aryan Studio — Photography &amp; Films" />
+    <meta property="og:description" content="Weddings, portraits and films from Pukhrayan, Kanpur Dehat." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/work/photo9.jpg" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"LocalBusiness","name":"Aryan Studio","telephone":"+919451545987","address":{"@type":"PostalAddress","streetAddress":"Near Hanuman Mandir, Gandhi Nagar","addressLocality":"Pukhrayan, Kanpur Dehat","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}
+    </script>
+  </head>
+  <body>
+    <div id="root"><div class="loading" role="status" aria-label="Loading Aryan Studio"><span>Aryan Studio</span></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

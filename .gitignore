@@ -1,0 +1,11 @@
+node_modules/
+dist/
+Frameshift.html
+.vite/
+.DS_Store
+*.local
+
+Aryan-Studio.html
+Aryan-Studio-web.zip
+.openai/
+.env*

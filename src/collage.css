@@ -1,0 +1,62 @@
+/* The collage shares the pinned stage. It never receives gestures or focus. */
+.collage, .lens-dim, .floating-work, .film-strip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.collage {
+  --unit: max(1vw, .96svh);
+  overflow: hidden;
+  user-select: none;
+}
+.lens-dim {
+  background: radial-gradient(ellipse 22% 38% at 50% 45%, #0503019e, #0c0705 96%);
+}
+.floating-work {
+  /* A quiet space around the faces, even when a photograph crosses the centre. */
+  mask-image: radial-gradient(ellipse 21% 34% at 50% 44%, transparent 35%, #0002 50%, #000e 88%, #000),
+    linear-gradient(transparent 3%, #000 16%, #000 83%, transparent 99%);
+  mask-composite: intersect;
+}
+.floating-frame {
+  position: absolute;
+  left: 0;
+  width: min(calc(var(--size) * var(--unit)), calc(var(--height) * 2svh));
+  height: calc(var(--height) * 1svh);
+  transform: translate3d(calc(var(--position) * var(--unit) - 100%), -50%, 0);
+  animation: leftwards var(--seconds) linear infinite paused;
+  animation-delay: calc((var(--position) / var(--travel) - 1) * var(--seconds));
+}
+.moving .floating-frame { animation-play-state: running }
+@keyframes leftwards {
+  from { transform: translate3d(calc(var(--travel) * var(--unit) - 100%), -50%, 0) }
+  to { transform: translate3d(-100%, -50%, 0) }
+}
+.feather {
+  position: absolute;
+  inset: 0;
+  rotate: var(--tilt);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  overflow: hidden;
+}
+.feather :is(video, canvas, .film-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.feather video[hidden] { display: none }
+.feather[data-photo="1"] .print img { object-position: 50% 0 }
+.feather[data-photo="6"] .turn img, .feather[data-photo="11"] .turn img { object-position: 100% 50% }
+.feather .print img { object-position: 50% 40% }
+.feather .turn img { object-position: 70% 50% }
+.edge-1 { mask-image: url('./veil-1.png?inline') }
+.edge-2 { mask-image: url('./veil-2.png?inline') }
+.edge-3 { mask-image: url('./veil-3.png?inline') }
+.edge-4 { mask-image: url('./veil-4.png?inline') }
+@media (max-aspect-ratio: 1/1) {
+  .floating-work {
+    mask-image: radial-gradient(ellipse 36% 24% at 50% 44%, transparent 34%, #0003 53%, #000 97%),
+      linear-gradient(transparent 4%, #000 17%, #000 82%, transparent 97%);
+  }
+  .floating-frame { height: min(calc(var(--height) * 1svh),calc(var(--size) * 1.08svh)) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-frame { animation: none }
+}

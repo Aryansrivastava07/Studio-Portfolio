@@ -1,0 +1,53 @@
+#services { --panel: calc(100svh - var(--nav-h)); height: calc(var(--panel) + 420svh) }
+.service-stage {
+  position: sticky; top: var(--nav-h); height: var(--panel); overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding-block: 3.5svh 4svh;
+}
+.service-bar { display:flex; align-items:center; justify-content:space-between; padding-bottom: 2.6svh; border-bottom:1px solid var(--line) }
+.portfolio .service-bar h2 { font-size:clamp(2.3rem,4.6vw,6.5rem) }
+.paper .service-bar a { margin:0; font-size:clamp(.83rem,1.1vw,1.4rem) }
+.service-scenes { position:relative; isolation:isolate; background:var(--paper) }
+.service-scene { position:absolute; inset:0; display:flex; align-items:center }
+.service-scene.reversed { flex-direction:row-reverse }
+.instrument { width:50%; display:grid; grid-template-columns:100%; place-items:center; mix-blend-mode:multiply; pointer-events:none }
+.gear-photo { position:relative; width:min(43vw,55svh); aspect-ratio:1; overflow:hidden }
+.gear-photo img { width:300%; height:200%; position:absolute; max-width:none; filter:grayscale(1) contrast(1.04) }
+.gear-3 { clip-path:inset(0 8% 0 0) }
+.gear-4 { overflow:visible; clip-path:inset(0 0 0 -6%) }
+
+.service-copy { width:50%; padding-inline:5% 2% }
+.reversed .service-copy { padding-inline:2% 5% }
+.service-copy h3 {
+  font:800 min(6.8vw,10svh)/.92 'Barlow Condensed',Impact,sans-serif;
+  letter-spacing:-.025em; text-transform:uppercase; max-width:10ch;
+}
+.service-copy .eyebrow { margin-bottom:1.5svh }
+.paper .service-copy p { max-width:45ch; margin-top:2.7svh; font-size:clamp(.97rem,1.2vw,1.45rem) }
+.service-steps { display:flex; gap:1.2vw }
+.service-steps button { flex:1; padding:14px 0 0; justify-content:start; border-top:2px solid #15151333; color:#646461; transition:color .3s,border-color .3s }
+.service-steps button[aria-current], .service-steps button:hover { color:var(--coal);border-color:var(--orange) }
+.service-steps button[aria-current]::after {content:'';height:8px;width:8px;background:var(--orange);border-radius:50%;margin-left:auto}
+@media(max-width:700px) {
+  .service-stage { padding-block:2.5svh }
+  .service-scene,.service-scene.reversed { flex-direction:column; justify-content:center; gap:2svh }
+  .instrument { width:23%; margin-right:23% }
+  .reversed .instrument { margin:0 0 0 23% }
+  .gear-photo { width:min(62vw,29svh) }
+  .service-copy,.reversed .service-copy { width:100%; padding:0 }
+  .service-copy h3 { font-size:min(11vw,6svh); max-width:none; text-wrap:balance }
+  .service-copy .eyebrow { margin-bottom:9px; font-size:.72rem }
+  .paper .service-copy p { margin-top:12px; font-size:.94rem;line-height:1.42 }
+  .paper .service-copy a { margin-top:14px }
+  .service-steps { gap:3vw }
+}
+#services.flat-services {height:auto}
+.flat-services .service-stage { position:relative;top:auto; height:auto;display:block }
+.flat-services .service-scene { position:relative; padding-block:40px; border-bottom:1px solid var(--line) }
+.flat-services .instrument,.flat-services .service-copy { opacity:1!important; transform:none!important }
+.flat-services .service-steps { display:none }
+.flat-services .gear-photo { width:min(39vw,380px) }
+.flat-services .service-copy h3 {font-size:clamp(2.2rem,6vw,6rem)}
+@media(max-width:700px) {
+ .flat-services .gear-photo {width:60vw}
+}
